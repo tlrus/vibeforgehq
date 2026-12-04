@@ -1,11 +1,29 @@
-# VibeForge landing page
+# Лендинг VibeForge
 
-This directory contains the restored static site. The latest first-screen animation and its playback controls are on [the English page](en.html). The [Russian page](ru.html) and the pilot and stabilization pages use assets from the same directory.
+Откройте нужную страницу в браузере. Для сайта достаточно этой папки.
 
-Open `en.html` directly, or run a local HTTP server from the repository root.
+- [Английская главная](en.html) с волной, паузой и повтором анимации.
+- [Русская главная](ru.html). При открытии сайта по адресу папки её показывает `index.html`.
+- Пилот автоматизации на [русском](pilot-ru.html) и [английском](pilot.html).
+- Стабилизация MVP на [русском](stabilization-ru.html) и [английском](stabilization.html).
+
+## Где что лежит
+
+| Папка | Содержимое |
+| --- | --- |
+| `assets/css/` | Общие стили сайта в `shared.css`, стили русской главной в `home-ru.css` |
+| `assets/js/` | Управление роликом и световая волна в `site.js` |
+| `assets/images/` | Логотип и иллюстрации |
+| `assets/videos/` | Видеоролики и их статичные кадры |
+
+`hero-en.mp4` используется на английской главной. `hero-original.mp4` используется на страницах пилота и как запасной формат на русской главной.
+
+## Запуск через локальный сервер
+
+Выполните команду из этой папки.
 
 ```sh
-python -m http.server 8000 --directory sites/recovered-landing
+python -m http.server 8000
 ```
 
-Then open [the local English preview](http://localhost:8000/en.html). The site has no build step. External booking and contact links use the network.
+Откройте [английскую главную](http://localhost:8000/en.html). Для записи через Calendly и внешних ссылок нужен интернет.
