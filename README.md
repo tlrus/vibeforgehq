@@ -2,6 +2,9 @@
 
 Cloud development copy prepared from the local `vibeforge-window-assistant` application on 2026-10-17.
 
+The homepage serves the English [recovered landing](public/recovered-landing/README.md).
+The standalone pages and their assets are kept together in that folder.
+
 ## Development
 
 Use Node.js 22 and pnpm 10.12.1.
