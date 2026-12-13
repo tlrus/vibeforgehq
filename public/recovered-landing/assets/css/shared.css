@@ -2394,6 +2394,20 @@ a {
   pointer-events: none;
 }
 
+.pilot-circuit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #2deeff) drop-shadow(0 0 8px #00c5e7b8);
+}
+
 .signal-beam {
   position: absolute;
   width: 33%;
@@ -2450,11 +2464,10 @@ a {
 .int-left::before { animation-delay: 1.3s; }
 .int-right::before { animation-delay: 2.6s; }
 
+/* Keep the signal paths aligned with the illustrations on hover, too. */
+.pilot-circuit,
 .figure-connect .trust-media img,
-.figure-connect:hover .trust-media img {
-  transform: scale(1.08);
-}
-
+.figure-connect:hover .trust-media img,
 .figure-core .trust-media img,
 .figure-core:hover .trust-media img,
 .figure-launch .trust-media img,
@@ -4361,6 +4374,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pilot-circuit,
   .page-wave {
     display: none;
   }
