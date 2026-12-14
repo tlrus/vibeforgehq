@@ -1,0 +1,339 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "VibeForge · Как устроена вкладка «Склад»",
+    "locale": "ru",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-vibeforge-vision-20261214-131048/warehouse.html",
+    "parentHref": "vision-map.html",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Исходные данные"
+        },
+        "backend": {
+          "label": "Проверка и действия"
+        },
+        "messagebus": {
+          "label": "Итог по складу"
+        }
+      }
+    },
+    "feedback_links": false,
+    "views": [
+      {
+        "id": "photos",
+        "label": "Два ракурса",
+        "focus": [
+          "camera",
+          "phone",
+          "shared",
+          "total"
+        ],
+        "note": "Сначала показываем проблему. Камера видит 10 коробок, сотрудник доснимает участок за стойкой. Итог без повторов виден сразу."
+      },
+      {
+        "id": "onhand",
+        "label": "Приёмка",
+        "focus": [
+          "total",
+          "invoice",
+          "scan",
+          "match",
+          "received"
+        ],
+        "note": "Снимки дают количество для сверки. В реестр приход записывается после проверки кодов и подтверждения сотрудником."
+      },
+      {
+        "id": "options",
+        "label": "Два варианта отгрузки",
+        "focus": [
+          "received",
+          "order",
+          "decision",
+          "full",
+          "partial",
+          "balance",
+          "pending"
+        ],
+        "note": "Сравните полную и согласованную частичную отгрузку. Остаток указан для каждого варианта отдельно."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "frame",
+      "label": "Сверка на экране"
+    },
+    {
+      "id": "receive",
+      "label": "Приёмка по накладной"
+    },
+    {
+      "id": "ship",
+      "label": "Полная отгрузка"
+    },
+    {
+      "id": "split",
+      "label": "Частичная отгрузка"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "camera",
+      "lane": "frame",
+      "col": 0,
+      "type": "frontend",
+      "label": "Слева · камера",
+      "sublabel": "10 коробок в А-04",
+      "icon": "frontend",
+      "explanation": "Общий план с высоты и сбоку. Считаем только коробки в выделенной секции. Кнопка «Увеличить секцию» открывает её крупно с номерами из реестра."
+    },
+    {
+      "id": "phone",
+      "lane": "frame",
+      "col": 1,
+      "type": "frontend",
+      "label": "Рядом · телефон",
+      "sublabel": "4 коробки на фото",
+      "icon": "person",
+      "explanation": "Сотрудник снимает участок за стойкой. Фотография захватывает и две соседние коробки, уже видимые на общем плане."
+    },
+    {
+      "id": "shared",
+      "lane": "frame",
+      "col": 2,
+      "type": "backend",
+      "label": "Два совпадения",
+      "sublabel": "0173 и 0174",
+      "icon": "decision",
+      "explanation": "Кнопка «Сравнить этикетки» показывает одинаковые номера на фото сотрудника и в реестре. Новыми оказались только 0171 и 0172."
+    },
+    {
+      "id": "total",
+      "lane": "frame",
+      "col": 3,
+      "type": "backend",
+      "label": "Справа · итог",
+      "sublabel": "10 + 4 − 2 = 12",
+      "icon": "success",
+      "explanation": "Включите или отключите «Учесть фото». Без дополнительного кадра в сверке только 10 коробок и завершить приёмку по накладной на 12 нельзя.",
+      "emphasis": true
+    },
+    {
+      "id": "invoice",
+      "lane": "receive",
+      "col": 0,
+      "type": "frontend",
+      "label": "Накладная",
+      "sublabel": "12 коробок",
+      "icon": "briefcase",
+      "explanation": "Для учебной приёмки нужны номера с 0171 по 0182. Считать последний код можно кнопкой или сканером в режиме клавиатуры."
+    },
+    {
+      "id": "scan",
+      "lane": "receive",
+      "col": 1,
+      "type": "frontend",
+      "label": "Сканер",
+      "sublabel": "Проверить 12 кодов",
+      "icon": "active",
+      "explanation": "В примере уже считаны 11 штрихкодов. Остался 0182. Чужой или повторный код не добавляет коробку."
+    },
+    {
+      "id": "match",
+      "lane": "receive",
+      "col": 2,
+      "type": "backend",
+      "label": "Сверка с накладной",
+      "sublabel": "Все коды совпали",
+      "icon": "success",
+      "explanation": "Сотрудник проверяет список. Приёмка доступна, когда учтено фото сотрудника и считаны все 12 ожидаемых кодов."
+    },
+    {
+      "id": "received",
+      "lane": "receive",
+      "col": 3,
+      "type": "backend",
+      "label": "Принять 12 коробок",
+      "sublabel": "Остаток 12",
+      "icon": "success",
+      "explanation": "Только после нажатия кнопки учётный остаток становится равным 12. Начальные фотографии остаются в демонстрации. При отгрузке меняется реестр.",
+      "emphasis": true
+    },
+    {
+      "id": "order",
+      "lane": "ship",
+      "col": 0,
+      "type": "frontend",
+      "label": "Заказ на 7",
+      "sublabel": "Собрано 6",
+      "icon": "briefcase",
+      "explanation": "Заказ на коробки 0171–0177. Если ещё не отсканирована коробка 0177, можно завершить сборку или согласовать частичную отгрузку."
+    },
+    {
+      "id": "decision",
+      "lane": "ship",
+      "col": 1,
+      "type": "backend",
+      "label": "Как отгрузить?",
+      "sublabel": "Не хватает 0177",
+      "icon": "decision",
+      "explanation": "Оператор выбирает один из двух вариантов. Списание происходит только после подтверждения отгрузки."
+    },
+    {
+      "id": "full",
+      "lane": "ship",
+      "col": 2,
+      "type": "backend",
+      "label": "Считать 0177",
+      "sublabel": "Отгрузить все 7",
+      "icon": "active",
+      "explanation": "Сотрудник сканирует последнюю коробку 0177 и подтверждает отправку семи коробок. Заказ закрыт."
+    },
+    {
+      "id": "partial",
+      "lane": "split",
+      "col": 1,
+      "type": "backend",
+      "label": "Согласовать 6 из 7",
+      "sublabel": "Отгрузить 6",
+      "icon": "active",
+      "explanation": "Частичная отгрузка требует подтверждения. Код 0177 остаётся в открытом заказе."
+    },
+    {
+      "id": "balance",
+      "lane": "ship",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Осталось 5",
+      "sublabel": "Заказ закрыт",
+      "icon": "success",
+      "explanation": "Выдано семь коробок из двенадцати. В реестре пять коробок на складе. Журнал можно скачать в CSV."
+    },
+    {
+      "id": "pending",
+      "lane": "split",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Осталось 6",
+      "sublabel": "В заказе ещё 1",
+      "icon": "clock",
+      "explanation": "Шесть коробок остаются на складе, включая 0177. Статусы коробок доступны в реестре. В журнале видна согласованная частичная отгрузка."
+    }
+  ],
+  "edges": [
+    {
+      "id": "camera-phone",
+      "from": "camera",
+      "to": "phone",
+      "variant": "emphasis"
+    },
+    {
+      "id": "phone-shared",
+      "from": "phone",
+      "to": "shared",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shared-total",
+      "from": "shared",
+      "to": "total",
+      "variant": "emphasis"
+    },
+    {
+      "id": "total-received",
+      "from": "total",
+      "to": "received",
+      "variant": "emphasis",
+      "label": "12 по фото"
+    },
+    {
+      "id": "invoice-scan",
+      "from": "invoice",
+      "to": "scan",
+      "variant": "default"
+    },
+    {
+      "id": "scan-match",
+      "from": "scan",
+      "to": "match",
+      "variant": "default"
+    },
+    {
+      "id": "match-received",
+      "from": "match",
+      "to": "received",
+      "variant": "emphasis"
+    },
+    {
+      "id": "order-decision",
+      "from": "order",
+      "to": "decision",
+      "variant": "default"
+    },
+    {
+      "id": "received-decision",
+      "from": "received",
+      "to": "decision",
+      "variant": "emphasis",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "decision-full",
+      "from": "decision",
+      "to": "full",
+      "variant": "emphasis"
+    },
+    {
+      "id": "decision-partial",
+      "from": "decision",
+      "to": "partial",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "full-balance",
+      "from": "full",
+      "to": "balance",
+      "variant": "emphasis"
+    },
+    {
+      "id": "partial-pending",
+      "from": "partial",
+      "to": "pending",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Что видит клиент",
+      "items": [
+        "На компьютере в одном ряду стоят общий план прохода, фото сотрудника и итог. На телефоне общий план занимает всю ширину, ниже видны фото и расчёт.",
+        "Кнопка «Сравнить этикетки» показывает, почему две коробки посчитаны только один раз."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Что меняется в учёте",
+      "items": [
+        "Под снимками расположены журнал операций и реестр. По ним клиент проверяет, какие коробки приняты и какие уже уехали.",
+        "Ниже показана польза для кладовщика и есть кнопка «Обсудить задачу»."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Границы демонстрации",
+      "items": [
+        "Общий план сгенерирован. Фото сотрудника и эталоны этикеток взяты из архива. Номера сверены заранее.",
+        "Данные учебные. Макет не подключён к реальной камере или 1С."
+      ]
+    }
+  ]
+}

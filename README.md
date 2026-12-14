@@ -5,6 +5,8 @@ Cloud development copy prepared from the local `vibeforge-window-assistant` appl
 The homepage serves the English [recovered landing](public/recovered-landing/README.md).
 The standalone pages and their assets are kept together in that folder.
 
+[Computer vision · page and warehouse diagrams](docs/archify/vision/)
+
 ## Development
 
 Use Node.js 22 and pnpm 10.12.1.

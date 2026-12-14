@@ -1,0 +1,43 @@
+@font-face {
+  font-family: "VF Manrope";
+  src: url("manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+vf-operations#vision {
+  display: block;
+  order: 8;
+  scroll-margin-top: 0;
+}
+
+.vfr-page vf-operations#vision { scroll-margin-top: 76px; }
+.vision-fallback { width: min(1180px, calc(100% - 32px)); margin: 4rem auto; }
+.vision-link, .vfr-page .vision-link, .vfr-nav a[href="#vision"] { color: #93dfe8; }
+.vision-link { text-decoration: underline; text-underline-offset: .2em; }
+.vision-language { display: none; }
+.vfr-nav { gap: clamp(12px, 1.4vw, 22px); }
+.vfr-nav a { white-space: nowrap; }
+
+@media (min-width: 1041px) and (max-width: 1150px) {
+  .vfr-header-inner { grid-template-columns: 190px 1fr auto; gap: 12px; }
+  .vfr-nav { gap: 11px; }
+  .vfr-nav a { font-size: 12px; }
+}
+
+@media (max-width: 1040px) {
+  .vfr-header-inner { grid-template-columns: 1fr auto auto; gap: 12px; }
+  .vision-language { display: block; font-size: 13px; font-weight: 700; color: #b1dcea; padding: 12px 4px; }
+}
+
+@media (max-width: 405px) {
+  .vfr-header-inner { gap: 6px; }
+  .vfr-brand small { display: none; }
+  .vfr-brand { gap: 6px; }
+  .vfr-brand-logo { width: 32px; height: 32px; flex-basis: 32px; }
+  .vfr-header .vfr-button { padding: 0 9px; }
+}
+
+@media (max-width: 350px) {
+  .vfr-brand-logo { display: none; }
+}

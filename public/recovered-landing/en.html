@@ -25,6 +25,8 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="assets/css/shared.css?v=hero-playback">
+    <link rel="stylesheet" href="assets/vision/landing.css">
+    <script defer src="assets/vision/operations.js"></script>
   </head>
   <body class="page-with-hero-wave">
     <canvas class="page-wave" aria-hidden="true"></canvas>
@@ -81,7 +83,7 @@
               <svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.5" transform="rotate(45 12 12)"></rect><path d="m8.6 12.2 2.1 2.1 4.7-4.8"></path></svg>
             </span>
             <strong>AI becomes useful</strong>
-            <p>Add assistants, forecasts, recommendations, and vision after clean data exists.</p>
+            <p>Add assistants, forecasts and recommendations. <a class="vision-link" href="#vision">Try the computer vision demo</a>.</p>
           </div>
         </div>
 
@@ -488,12 +490,20 @@
                 <li>Product recommendations</li>
                 <li>Inventory insights</li>
                 <li>Workflow automation</li>
-                <li>Computer vision as a later R&amp;D module</li>
+                <li><a class="vision-link" href="#vision">Explore computer vision</a></li>
               </ul>
             </div>
           </div>
         </div>
       </section>
+
+      <vf-operations id="vision">
+        <div class="vision-fallback">
+          <h2>Computer vision for business</h2>
+          <p>See how cameras and scanners can support inventory, retail, production and parking.</p>
+          <a class="vision-link" href="#contact">Discuss your project</a>
+        </div>
+      </vf-operations>
 
       <section class="section insights" id="insights" aria-labelledby="insights-title">
         <div class="section-head reveal">

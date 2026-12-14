@@ -1,0 +1,320 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "VibeForge · Видеоаналитика на главной",
+    "locale": "ru",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-vibeforge-vision-20261214-131048/vision-map.html",
+    "legend": {
+      "mode": "hidden"
+    },
+    "feedback_links": false,
+    "views": [
+      {
+        "id": "place",
+        "label": "Место на главной",
+        "focus": [
+          "need",
+          "modules",
+          "vision",
+          "support",
+          "team",
+          "contact"
+        ],
+        "note": "После новых модулей и до поддержки. На компьютере сюда ведёт и пункт «Видеоаналитика» в шапке."
+      },
+      {
+        "id": "demo",
+        "label": "Выбор отрасли",
+        "focus": [
+          "vision",
+          "warehouse",
+          "retail",
+          "factory",
+          "parking"
+        ],
+        "note": "Сначала открыт «Склад». Вкладки меняют пример на месте. Нажмите «Склад», чтобы открыть схему подсчёта."
+      },
+      {
+        "id": "conversation",
+        "label": "От примера к встрече",
+        "focus": [
+          "warehouse",
+          "talk",
+          "contact"
+        ],
+        "note": "Кнопка под каждым примером ведёт к контактам. Завершать демонстрацию необязательно."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "home",
+      "label": "Порядок разделов"
+    },
+    {
+      "id": "sectors",
+      "label": "Вкладки отраслей"
+    },
+    {
+      "id": "action",
+      "label": "Под примером"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "need",
+      "lane": "home",
+      "col": 0,
+      "type": "frontend",
+      "label": "Бизнес-задача",
+      "sublabel": "Пилот и разработка",
+      "icon": "briefcase",
+      "explanation": "Владелец узнаёт свою задачу. Заказы приходят в мессенджеры, сотрудники ведут остатки в таблице. VibeForge показывает, как начать с одного процесса и перейти к собственной системе."
+    },
+    {
+      "id": "modules",
+      "lane": "home",
+      "col": 1,
+      "type": "frontend",
+      "label": "Расширение системы",
+      "sublabel": "Дополнительные модули",
+      "icon": "frontend",
+      "explanation": "В блоке «Интеграции» есть ссылка «Видеоаналитика по отдельной оценке». Клиент уже знает, куда могут поступать данные с камер и как они дополнят учёт."
+    },
+    {
+      "id": "vision",
+      "lane": "home",
+      "col": 2,
+      "type": "backend",
+      "label": "Видеоаналитика",
+      "sublabel": "Четыре примера",
+      "icon": "active",
+      "explanation": "Раздел расположен на русской главной между расширением системы и технической поддержкой. Его заголовок — «Компьютерное зрение для бизнеса». В меню на компьютере есть прямой переход из пункта «Видеоаналитика».",
+      "emphasis": true
+    },
+    {
+      "id": "support",
+      "lane": "home",
+      "col": 3,
+      "type": "frontend",
+      "label": "Поддержка",
+      "sublabel": "Затем SEO и GEO",
+      "icon": "frontend",
+      "explanation": "При прокрутке клиент переходит от возможностей нового модуля к сопровождению системы и услугам продвижения."
+    },
+    {
+      "id": "team",
+      "lane": "home",
+      "col": 4,
+      "type": "frontend",
+      "label": "Команда и FAQ",
+      "sublabel": "Ответы на вопросы",
+      "icon": "person",
+      "explanation": "Здесь можно узнать о команде и условиях работы. Следом размещены контакты."
+    },
+    {
+      "id": "warehouse",
+      "lane": "sectors",
+      "col": 0,
+      "type": "backend",
+      "label": "Склад",
+      "sublabel": "Учёт коробок",
+      "icon": "briefcase",
+      "explanation": "Слева общий план склада, рядом фото из слепой зоны, справа результат. В расчёте участвуют только коробки выбранной секции. Сканер связывает приёмку и отгрузку с реестром.",
+      "href": "warehouse.html",
+      "emphasis": true,
+      "width": 122
+    },
+    {
+      "id": "retail",
+      "lane": "sectors",
+      "col": 1,
+      "type": "backend",
+      "label": "Магазин",
+      "sublabel": "Пополнение полок",
+      "icon": "briefcase",
+      "explanation": "Камера замечает пустую полку. Если нужный товар есть в подсобке, сотрудник пополняет выкладку. Если его нет, закупщик проверяет заявку поставщику."
+    },
+    {
+      "id": "factory",
+      "lane": "sectors",
+      "col": 3,
+      "type": "backend",
+      "label": "Производство",
+      "sublabel": "Поиск брака",
+      "icon": "briefcase",
+      "explanation": "До упаковки оператор видит кадр с дефектом. Сканер связывает отклонение с партией, а в журнале можно проверить причины потерь."
+    },
+    {
+      "id": "parking",
+      "lane": "sectors",
+      "col": 4,
+      "type": "backend",
+      "label": "Парковка",
+      "sublabel": "Учёт свободных мест",
+      "icon": "briefcase",
+      "explanation": "Камера фиксирует занятость мест. Талон связывает въезд с выездом и оплатой. Водитель видит свободные места, администратор — загрузку парковки."
+    },
+    {
+      "id": "talk",
+      "lane": "action",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Обсудить задачу",
+      "sublabel": "На любой вкладке",
+      "icon": "person",
+      "explanation": "Кнопка доступна на каждой вкладке. Клиент может перейти к контактам сразу, даже если ещё не прошёл демонстрацию.",
+      "emphasis": true
+    },
+    {
+      "id": "contact",
+      "lane": "action",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Контакты",
+      "sublabel": "Встреча или письмо",
+      "icon": "calendar",
+      "explanation": "Кнопка в примере ведёт к контактам на главной. Там клиент сам выбирает запись на встречу или электронную почту. Нажатие на кнопку под примером само по себе ничего не отправляет."
+    }
+  ],
+  "edges": [
+    {
+      "id": "need-modules",
+      "from": "need",
+      "to": "modules",
+      "variant": "default"
+    },
+    {
+      "id": "modules-vision",
+      "from": "modules",
+      "to": "vision",
+      "variant": "emphasis"
+    },
+    {
+      "id": "vision-support",
+      "from": "vision",
+      "to": "support",
+      "variant": "default"
+    },
+    {
+      "id": "support-team",
+      "from": "support",
+      "to": "team",
+      "variant": "default"
+    },
+    {
+      "id": "team-contact",
+      "from": "team",
+      "to": "contact",
+      "variant": "dashed",
+      "label": "ниже по странице",
+      "role": "branch",
+      "route": "outside-right",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "vision-warehouse",
+      "from": "vision",
+      "to": "warehouse",
+      "variant": "emphasis",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "vision-retail",
+      "from": "vision",
+      "to": "retail",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "vision-factory",
+      "from": "vision",
+      "to": "factory",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "vision-parking",
+      "from": "vision",
+      "to": "parking",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "warehouse-talk",
+      "from": "warehouse",
+      "to": "talk",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "retail-talk",
+      "from": "retail",
+      "to": "talk",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "factory-talk",
+      "from": "factory",
+      "to": "talk",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "parking-talk",
+      "from": "parking",
+      "to": "talk",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "talk-contact",
+      "from": "talk",
+      "to": "contact",
+      "variant": "emphasis",
+      "label": "к контактам"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Почему именно здесь",
+      "items": [
+        "Сначала клиент видит, какую задачу решит система. Затем проверяет на примере, как камеры дополнят учёт.",
+        "Видеоаналитика оценивается отдельно. В английской версии пример стоит между описанием отраслей и сценарием развития магазина."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Как найти раздел",
+      "items": [
+        "В русском меню на компьютере пункт «Видеоаналитика» расположен между «Разработкой» и «Поддержкой».",
+        "На телефоне верхнее меню скрыто. До примера можно долистать или нажать ссылку в «Интеграциях»."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Что можно попробовать",
+      "items": [
+        "По умолчанию открыт «Склад». Нажмите на него в схеме, чтобы увидеть расположение двух кадров и расчёт.",
+        "Выберите другую вкладку в макете сайта, и на её месте появится пример для вашей отрасли. Данные учебные."
+      ]
+    }
+  ]
+}
