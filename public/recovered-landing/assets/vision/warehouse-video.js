@@ -49,6 +49,7 @@
     .movie {position:relative;overflow:hidden;border:1px solid #315263;border-radius:14px;background:#061117;aspect-ratio:1.69}
     video,.poster,.poster img {display:block;position:absolute;inset:0;width:100%;height:100%}
     video {object-fit:contain;background:#03080b}
+    .poster:disabled {cursor:progress}
     .poster img {object-fit:cover}
     .poster:focus-visible {outline-offset:-4px}
     .poster::after {position:absolute;inset:0;content:"";background:linear-gradient(0deg,#021015dc,transparent 45%,#0210151c 65%,#0210158c)}
@@ -100,7 +101,7 @@
       <div class="pair">
         <div>
           <div class="movie">
-            <video playsinline controls preload="none" aria-label="${t.play}" hidden></video>
+            <video playsinline muted controls preload="none" aria-label="${t.play}" hidden></video>
             <button type="button" class="poster" aria-label="${t.play}">
               <img loading="lazy" decoding="async" src="${asset('aisle-view.png')}" alt="">
               <span class="badge">${t.demo}</span>
@@ -204,42 +205,77 @@
         poster.hidden = false;
         if (focused) poster.focus({preventScroll:true});
       };
+      const badge = poster.querySelector('.badge');
+      const pause = () => {
+        this.pending?.abort();
+        video.pause();
+      };
       poster.addEventListener('click', async () => {
-        if (!video.hasAttribute('src')) {
-          if (lang === 'en') {
-            const track = document.createElement('track');
-            track.kind = 'subtitles';
-            track.label = 'English';
-            track.srclang = 'en';
-            track.default = true;
-            track.src = asset('warehouse.en.vtt');
-            video.append(track);
-          }
-          video.src = asset('warehouse.mp4');
-        }
-        poster.hidden = true;
         fallback.hidden = true;
-        video.hidden = false;
-        video.focus({preventScroll:true});
         try {
+          if (!video.hasAttribute('src')) {
+            // This short clip is served as a whole file on some hosts. A blob
+            // keeps native seeking available without requiring HTTP ranges.
+            let src = asset('warehouse.mp4');
+            if (location.protocol !== 'file:') {
+              this.pending = new AbortController();
+              poster.disabled = true;
+              badge.textContent = lang === 'ru' ? 'Загружаем видео…' : 'Loading video…';
+              const response = await fetch(src, {signal:this.pending.signal});
+              if (!response.ok) throw new Error('Video unavailable');
+              const file = await response.blob();
+              if (this.pending.signal.aborted) return;
+              this.objectUrl = URL.createObjectURL(file);
+              src = this.objectUrl;
+            }
+            if (lang === 'en' && !video.querySelector('track')) {
+              const track = document.createElement('track');
+              track.kind = 'subtitles';
+              track.label = 'English';
+              track.srclang = 'en';
+              track.default = true;
+              track.src = asset('warehouse.en.vtt');
+              video.append(track);
+            }
+            video.src = src;
+          }
+          poster.hidden = true;
+          video.hidden = false;
+          video.focus({preventScroll:true});
           await video.play();
         } catch (error) {
           if (error.name !== 'AbortError') {
             showPoster();
             fallback.hidden = false;
           }
+        } finally {
+          this.pending = null;
+          poster.disabled = false;
+          badge.textContent = t.demo;
         }
       });
       video.addEventListener('ended', showPoster);
       root.querySelector('.try').addEventListener('click', () => {
-        video.pause();
+        pause();
         this.dispatchEvent(new Event('try-warehouse'));
       });
       root.querySelector('.post').addEventListener('click', () => {
-        video.pause();
+        pause();
         showPost(dialog, lang, t);
       });
       root.querySelector('.close').addEventListener('click', () => dialog.close());
+    }
+
+    disconnectedCallback() {
+      this.pending?.abort();
+      const video = this.shadowRoot.querySelector('video');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
+      this.objectUrl = null;
+      video.hidden = true;
+      this.shadowRoot.querySelector('.poster').hidden = false;
     }
   }
 
