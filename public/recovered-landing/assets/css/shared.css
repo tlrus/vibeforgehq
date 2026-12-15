@@ -1263,30 +1263,6 @@ a {
   --hero-video-feather-area: 73%;
 }
 
-.hero-playback {
-  position: absolute;
-  right: clamp(28px, 5vw, 72px);
-  bottom: -12px;
-  z-index: 2;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  color: var(--text);
-  background: #08151a;
-  font: 700 12px/1.2 Inter, Arial, sans-serif;
-  cursor: pointer;
-}
-
-.hero-playback:hover {
-  background: #13292f;
-}
-
-.hero-playback:focus-visible {
-  outline: 2px solid #8deeff;
-  outline-offset: 3px;
-}
-
 .motion-brand-cover {
   position: absolute;
   right: 1.8%;
@@ -4495,11 +4471,6 @@ a {
   .hero-system.hero-system-extended video {
     top: 0;
     height: 100%;
-  }
-
-  .hero-playback {
-    right: 0;
-    bottom: 0;
   }
 
   .hero-outcomes {

@@ -1,9 +1,9 @@
 const revealItems = document.querySelectorAll(".reveal");
 const hero = document.querySelector(".hero, .vfr-hero");
 const heroVideo = hero?.querySelector(".hero-system video, .vfr-motion video");
-const heroPlayback = hero?.querySelector(".hero-playback");
+const singlePlayHero = hero?.querySelector("#hero-motion-video");
 const motionVideos = [...document.querySelectorAll("video")]
-  .filter(video => !heroPlayback || video !== heroVideo);
+  .filter(video => video !== singlePlayHero);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function createPageWave(canvas, video) {
@@ -142,7 +142,7 @@ const playMotionVideos = () => {
 const applyHeroBlast = () => {
   if (!hero || !heroVideo) return;
 
-  const time = heroPlayback && heroVideo.paused ? 0 : heroVideo.currentTime || 0;
+  const time = singlePlayHero && heroVideo.paused ? 0 : heroVideo.currentTime || 0;
   const duration = Number.isFinite(heroVideo.duration) && heroVideo.duration > 0 ? heroVideo.duration : 10;
   const loopTime = time % duration;
   const isBlastMoment = loopTime >= 7.62 && loopTime <= 9.72;
@@ -164,7 +164,7 @@ const paintHeroMotion = () => {
 
 const syncHeroBlast = () => {
   paintHeroMotion();
-  heroFrame = !heroPlayback || !heroVideo.paused ? window.requestAnimationFrame(syncHeroBlast) : 0;
+  heroFrame = !singlePlayHero || !heroVideo.paused ? window.requestAnimationFrame(syncHeroBlast) : 0;
 };
 
 if (heroVideo) {
@@ -174,46 +174,16 @@ if (heroVideo) {
   heroVideo.addEventListener("play", applyHeroBlast);
 }
 
-if (heroPlayback && heroVideo) {
-  const updateControl = () => {
-    if (heroVideo.ended) {
-      heroPlayback.textContent = "Replay animation";
-    } else if (!heroVideo.paused) {
-      heroPlayback.textContent = "Pause animation";
-    } else {
-      heroPlayback.textContent = heroVideo.currentTime > 0 ? "Resume animation" : "Play animation";
-    }
-  };
-
-  const playHero = () => {
-    heroVideo.play().catch(updateControl);
-  };
-
-  heroPlayback.addEventListener("click", () => {
-    if (!heroVideo.paused) {
-      heroVideo.pause();
-      return;
-    }
-
-    if (heroVideo.ended) heroVideo.currentTime = 0;
-    playHero();
-  });
-
-  heroVideo.addEventListener("play", updateControl);
-  heroVideo.addEventListener("playing", () => {
+if (singlePlayHero) {
+  singlePlayHero.addEventListener("playing", () => {
     if (!heroFrame) syncHeroBlast();
   });
-  heroVideo.addEventListener("pause", () => {
-    updateControl();
-    paintHeroMotion();
-  });
-  heroVideo.addEventListener("ended", updateControl);
+  singlePlayHero.addEventListener("pause", paintHeroMotion);
   reducedMotion.addEventListener("change", event => {
-    if (event.matches) heroVideo.pause();
+    if (event.matches) singlePlayHero.pause();
   });
 
-  heroPlayback.hidden = false;
-  if (!reducedMotion.matches) playHero();
+  if (!reducedMotion.matches) singlePlayHero.play().catch(() => {});
 } else if (heroVideo) {
   syncHeroBlast();
   window.setInterval(applyHeroBlast, 120);
