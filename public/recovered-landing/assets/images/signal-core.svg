@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254"
+     fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="signal-light" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#02cfff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#00eaff" stop-opacity=".55"/>
+      <stop offset=".82" stop-color="#80faff"/>
+      <stop offset=".91" stop-color="#fff"/>
+      <stop offset=".96" stop-color="#e5ffff"/>
+      <stop offset="1" stop-color="#72ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="inbound" href="#signal-light" x1="-100" x2="0" y1="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="3.4s" repeatCount="indefinite"
+        values="383 0; 732 0; 732 0" keyTimes="0; .49; 1"/>
+    </linearGradient>
+    <linearGradient id="outbound" href="#signal-light" x1="114" x2="0" y1="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="3.4s" repeatCount="indefinite"
+        values="438 0; 438 0; 112 0; 112 0" keyTimes="0; .42; .96; 1"/>
+    </linearGradient>
+    <linearGradient id="vertical" href="#signal-light" x1="0" x2="0" y1="105" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="3.4s" repeatCount="indefinite"
+        values="0 450; 0 450; 0 162; 0 162" keyTimes="0; .42; .92; 1"/>
+    </linearGradient>
+  </defs>
+  <!-- The four corner modules feed the chip, then the side rails light up. -->
+  <g id="left">
+    <g stroke="url(#inbound)">
+      <path d="M437 427 L495 475 H524 L540 489 M419 438 L482 489 H514 L526 500
+               M409 449 L473 502 H501 L513 512 M403 467 L462 518 H485 L498 528"/>
+      <path d="M404 748 L495 674 M416 761 L507 685 M429 771 L519 695
+               M443 782 L502 732 H509 L537 709 M456 793 L502 752 H518 L548 726"/>
+      <path stroke-width="9" d="M627 425 H622 L455 568 Q445 577 456 586 L620 726 H627
+                               M627 532 L581 571 Q574 578 582 585 L627 617"/>
+    </g>
+    <g stroke="url(#outbound)">
+      <path d="M419 577 H366 L353 566 H312 L285 544 M419 592 H358 L351 587 H250 L244 582
+               M419 604 H358 L348 614 H259 L241 628 M421 621 H366 L349 637 H314 L287 658"/>
+    </g>
+    <g stroke="url(#vertical)">
+      <path d="M617 405 V366 L609 359 V291 L597 280 M595 423 V384 L585 375 V350 L554 325"/>
+    </g>
+    <g transform="translate(0 1230) scale(1 -1)" stroke="url(#vertical)">
+      <path d="M617 446 V385 L609 377 V302 L597 290 M597 429 V402 L584 390 V366 L552 337"/>
+    </g>
+  </g>
+  <use href="#left" transform="translate(1254 0) scale(-1 1)"/>
+</svg>

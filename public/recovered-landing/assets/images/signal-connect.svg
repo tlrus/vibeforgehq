@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254"
+     fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="signal-light" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#02cfff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#00eaff" stop-opacity=".55"/>
+      <stop offset=".82" stop-color="#80faff"/>
+      <stop offset=".91" stop-color="#fff"/>
+      <stop offset=".96" stop-color="#e5ffff"/>
+      <stop offset="1" stop-color="#72ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pilot-feed" href="#signal-light" x1="0" y1="-145" x2="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="2.9s" repeatCount="indefinite"
+        values="0 308; 0 920; 0 920" keyTimes="0; .66; 1"/>
+    </linearGradient>
+    <linearGradient id="pilot-branch" href="#signal-light" x1="112" y1="-92" x2="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="2.9s" repeatCount="indefinite"
+        values="540 659; 540 659; 210 935; 210 935" keyTimes="0; .36; .95; 1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#pilot-feed)">
+    <path d="M627 326 V383 L617 390 V409 L627 416 V445"/>
+    <path stroke-width="6" d="M607 328 V363 L583 386 V415 L595 427 V452 L578 468
+                              M645 328 V366 L666 386 V418 L657 427 V452 L673 468"/>
+    <path stroke-width="6" d="M627 455 Q632 455 636 460 L786 600 Q795 608 786 617 L636 756 Q627 765 618 756 L468 617 Q459 608 468 600 L618 460 Q622 455 627 455Z"/>
+    <path stroke-width="5" d="M627 568 L669 609 L627 649 L585 609Z"/>
+  </g>
+  <g id="pilot-output" stroke="url(#pilot-branch)" stroke-width="7">
+    <path d="M478 668 L430 713 V748 L394 780 H339"/>
+    <path d="M498 684 L450 727 V766 L411 801 H358"/>
+    <path d="M510 698 L469 735 V784 L425 821 H377"/>
+    <path d="M524 714 L493 742 V796 L439 844 H382"/>
+  </g>
+  <use href="#pilot-output" transform="translate(1253 0) scale(-1 1)"/>
+</svg>

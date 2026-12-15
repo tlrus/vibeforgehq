@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254"
+     fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="signal-light" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#02cfff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#00eaff" stop-opacity=".55"/>
+      <stop offset=".82" stop-color="#80faff"/>
+      <stop offset=".91" stop-color="#fff"/>
+      <stop offset=".96" stop-color="#e5ffff"/>
+      <stop offset="1" stop-color="#72ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="core-transfer" href="#signal-light" x1="-210" x2="0" y1="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="3.6s" repeatCount="indefinite"
+        values="355 0; 1340 0; 1340 0" keyTimes="0; .87; 1"/>
+    </linearGradient>
+    <linearGradient id="core-display" href="#signal-light" x1="-94" x2="0" y1="0" y2="0">
+      <animateTransform attributeName="gradientTransform" type="translate" dur="3.6s" repeatCount="indefinite"
+        values="1060 0; 1060 0; 1270 0" keyTimes="0; .7; 1"/>
+    </linearGradient>
+  </defs>
+  <!-- The rail passes behind the two relays, gateway and cloud. -->
+  <g stroke="url(#core-transfer)">
+    <path stroke-width="14" d="M386 841 L411 824 M463 793 L576 720 M706 702 L763 666 M815 635 L878 595 M1035 630 L1074 604"/>
+    <ellipse cx="433" cy="795" rx="13" ry="10"/>
+    <ellipse cx="786" cy="641" rx="12" ry="9"/>
+    <path d="M541 686 L621 752 M864 540 L873 555 L890 542"/>
+    <ellipse cx="1123" cy="568" rx="21" ry="14"/>
+  </g>
+  <path stroke="url(#core-display)" stroke-width="6" d="M1078 464 L1097 445 L1118 435 L1138 465 L1150 454 L1156 461 L1169 451
+                                                     M1097 445 L1123 473 L1138 465"/>
+</svg>

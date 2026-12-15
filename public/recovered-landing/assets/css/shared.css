@@ -2343,140 +2343,52 @@ a {
   background: linear-gradient(90deg, rgba(4, 8, 11, 0.08), transparent 38%, rgba(4, 8, 11, 0.34));
 }
 
-.trust-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.82) contrast(1.06) brightness(0.78);
-  transform: scale(1.08);
-  transition: transform 420ms ease, filter 420ms ease;
+/* Keep the artwork and its signal layer on the same crop, including on hover. */
+.figure-core {
+  --signal-art: url("../images/signal-core.svg");
+  --signal-position: center 52%;
 }
 
-.figure-core .trust-media img { object-position: center 52%; }
-.figure-connect .trust-media img { object-position: center 55%; }
-.figure-launch .trust-media img { object-position: center 58%; }
+.figure-connect {
+  --signal-art: url("../images/signal-connect.svg");
+  --signal-position: center 55%;
+}
+
+.figure-launch {
+  --signal-art: url("../images/signal-launch.svg");
+  --signal-position: center 58%;
+}
+
+.trust-media img,
+.trust-media::before {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.08);
+}
+
+.trust-media img {
+  display: block;
+  object-fit: cover;
+  object-position: var(--signal-position);
+  filter: saturate(0.82) contrast(1.06) brightness(0.78);
+  transition: filter 420ms ease;
+}
 
 .trust-figure:hover .trust-media img {
   filter: saturate(0.96) contrast(1.07) brightness(0.9);
-  transform: scale(1.14);
 }
 
-.trust-motion-target {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
+@media (prefers-reduced-motion: no-preference) {
+  .trust-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--signal-art) var(--signal-position) / cover no-repeat;
+    filter: drop-shadow(0 0 3px #2deeff) drop-shadow(0 0 8px #00c5e7b8);
+  }
 }
-
-.pilot-circuit {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  fill: none;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 3px #2deeff) drop-shadow(0 0 8px #00c5e7b8);
-}
-
-.signal-beam {
-  position: absolute;
-  width: 33%;
-  height: 2px;
-  overflow: hidden;
-  transform-origin: left center;
-}
-
-.signal-beam::before {
-  position: absolute;
-  top: 0;
-  left: -40%;
-  width: 42%;
-  height: 2px;
-  content: "";
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #71e8ee 30%, #f0ffff 52%, #71e8ee 74%, transparent);
-  box-shadow: 0 0 12px rgba(132, 230, 238, 0.95), 0 0 22px rgba(132, 230, 238, 0.48);
-  animation: coreSignalPulse 4.8s linear infinite;
-}
-
-.beam-a { top: 49%; left: 45%; transform: rotate(-33deg); }
-.beam-b { top: 49%; left: 53%; transform: rotate(33deg); }
-.beam-c { top: 55%; left: 45%; transform: rotate(33deg); }
-.beam-d { top: 55%; left: 53%; transform: rotate(-33deg); }
-.beam-b::before { animation-delay: 1.2s; }
-.beam-c::before { animation-delay: 2.4s; }
-.beam-d::before { animation-delay: 3.6s; }
-
-.integration-beam {
-  position: absolute;
-  width: 35%;
-  height: 2px;
-  overflow: hidden;
-  transform-origin: left center;
-}
-
-.integration-beam::before {
-  position: absolute;
-  top: 0;
-  left: -42%;
-  width: 44%;
-  height: 2px;
-  content: "";
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #46d7e1 28%, #f0ffff 52%, #75eaf0 74%, transparent);
-  box-shadow: 0 0 12px rgba(132, 230, 238, 0.96), 0 0 24px rgba(49, 182, 194, 0.5);
-  animation: integrationSignalPulse 3.9s linear infinite;
-}
-
-.int-top { top: 49%; left: 50%; transform: rotate(-90deg); }
-.int-left { top: 56%; left: 47%; transform: rotate(147deg); }
-.int-right { top: 56%; left: 53%; transform: rotate(33deg); }
-.int-left::before { animation-delay: 1.3s; }
-.int-right::before { animation-delay: 2.6s; }
-
-/* Keep the signal paths aligned with the illustrations on hover, too. */
-.pilot-circuit,
-.figure-connect .trust-media img,
-.figure-connect:hover .trust-media img,
-.figure-core .trust-media img,
-.figure-core:hover .trust-media img,
-.figure-launch .trust-media img,
-.figure-launch:hover .trust-media img {
-  transform: scale(1.08);
-}
-
-.launch-beam {
-  position: absolute;
-  width: 38%;
-  height: 2px;
-  overflow: hidden;
-  transform-origin: left center;
-}
-
-.launch-beam::before {
-  position: absolute;
-  top: 0;
-  left: -42%;
-  width: 44%;
-  height: 2px;
-  content: "";
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #55dce6 28%, #f4ffff 52%, #76eaf1 74%, transparent);
-  box-shadow: 0 0 12px rgba(132, 230, 238, 0.96), 0 0 24px rgba(49, 182, 194, 0.46);
-  animation: launchSignalPulse 4.5s linear infinite;
-}
-
-.launch-build { top: 62%; left: 29%; width: 30%; transform: rotate(-28deg); }
-.launch-cloud { top: 54%; left: 57%; width: 23%; transform: rotate(-14deg); }
-.launch-monitor { top: 51%; left: 78%; width: 18%; transform: rotate(-2deg); }
-.launch-cloud::before { animation-delay: 1.5s; }
-.launch-monitor::before { animation-delay: 3s; }
 
 .team-grid {
   grid-template-columns: repeat(3, 1fr);
@@ -3590,27 +3502,6 @@ a {
   100% { color: #c9f4f5; filter: none; transform: translateY(0) scale(1); }
 }
 
-@keyframes coreSignalPulse {
-  0% { transform: translateX(0); opacity: 0; }
-  8% { opacity: 1; }
-  42% { opacity: 1; }
-  58%, 100% { transform: translateX(360%); opacity: 0; }
-}
-
-@keyframes integrationSignalPulse {
-  0% { transform: translateX(0); opacity: 0; }
-  8% { opacity: 1; }
-  44% { opacity: 1; }
-  60%, 100% { transform: translateX(360%); opacity: 0; }
-}
-
-@keyframes launchSignalPulse {
-  0% { transform: translateX(0); opacity: 0; }
-  8% { opacity: 1; }
-  46% { opacity: 1; }
-  62%, 100% { transform: translateX(360%); opacity: 0; }
-}
-
 @keyframes heroPowerWave {
   0% {
     opacity: 0;
@@ -4350,7 +4241,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pilot-circuit,
   .page-wave {
     display: none;
   }
@@ -5253,10 +5143,6 @@ a {
     min-height: 178px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-  }
-
-  .trust-media img {
-    transform: scale(1.04);
   }
 }
 
@@ -8085,10 +7971,6 @@ a {
     min-height: 178px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-  }
-
-  .trust-media img {
-    transform: scale(1.04);
   }
 }
 
