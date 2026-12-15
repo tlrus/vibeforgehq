@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+The aisle camera sees 10 boxes.
+The upright hides part of the shelf.
+
+00:00:04.100 --> 00:00:08.000
+The staff photo shows 4 boxes.
+Two are already in the camera view.
+
+00:00:08.100 --> 00:00:13.500
+Compare the labels in both views.
+Matching IDs count only once.
+
+00:00:13.600 --> 00:00:17.200
+10 + 4 − 2 = 12 unique boxes to receive.
+
+00:00:17.300 --> 00:00:21.800
+Scan the last box and confirm receipt.
+On hand in bay A-04: 12.
+
+00:00:21.900 --> 00:00:26.000
+The order calls for 7 boxes.
+Six were scanned. Check box 0177.
+
+00:00:26.100 --> 00:00:30.600
+Scan 0177 and ship all 7.
+Five boxes remain in the bay.
+
+00:00:30.700 --> 00:00:36.500
+The activity log records both transfers.
+Export the box IDs and balances as CSV.

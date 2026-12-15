@@ -9,7 +9,8 @@
   const text = {
     ru: {
       title:'Компьютерное зрение', accent:'для бизнеса',
-      intro:'Объединим обычные камеры, сканеры и вашу систему учёта. Посмотрите, как это работает в разных отраслях.',
+      intro:'Свяжем камеры, сканеры и вашу систему учёта. Покажем на примере склада, как заметить ошибку до отгрузки.',
+      tryTitle:'Попробуйте сами', tryHint:'Выберите отрасль и пройдите один рабочий сценарий на учебных данных.',
       tabs:'Выберите отрасль', flows:'Операция', labels:'Разметка', demo:'Демо', gap:'Пусто', missing:'Без крышки',
       log:'Журнал операций', reset:'Начать заново', csv:'Скачать CSV', noEvents:'Здесь появятся действия сотрудника и изменения в учёте.',
       details:'Детали операции', time:'Время', flow:'Операция', event:'Событие', contact:'Обсудить задачу',
@@ -58,7 +59,8 @@
     },
     en: {
       title:'Computer vision', accent:'for your business',
-      intro:'We connect ordinary cameras, scanners and your business software. Try a workflow for your industry.',
+      intro:'Connect your cameras and scanners to your inventory system. See how to catch a mistake before a shipment leaves.',
+      tryTitle:'Try it yourself', tryHint:'Choose an industry and walk through a task using sample data.',
       tabs:'Select an industry',flows:'Operation',labels:'Highlights',demo:'Demo',gap:'Empty',missing:'Cap missing',
       log:'Activity log',reset:'Start over',csv:'Download CSV',noEvents:'Staff actions and inventory changes will appear here.',
       details:'Operation details',time:'Time',flow:'Operation',event:'Event',contact:'Discuss your project',
@@ -623,6 +625,8 @@
     h2 {font-size:clamp(36px,4.3vw,51px);font-weight:800;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
     h2 span {color:var(--sea)}
     .lead {font-size:clamp(15px,1.36vw,18px);margin:14px 0 26px;color:var(--muted)}
+    .walkthrough {padding-top:32px;scroll-margin-top:80px}
+    .walkthrough .tryTitle {font-size:clamp(25px,3.1vw,33px);font-weight:800;line-height:1.15;letter-spacing:-.035em;margin:0}
     .toolbar,.nav,.nav button,.toggle,.actions,.tools,.textbtn,.benefit,.footer,.chips,.photoBar,.meta,.status,.btn,h4,.line,.inputLine,.sub {display:flex;align-items:center}
     .toolbar,.tools,.footer,.photoBar,.meta,.line {justify-content:space-between}
     .toolbar {gap:12px;margin-bottom:16px}
@@ -969,6 +973,26 @@
       this.data=this.t.sectors.map(fresh);
       this.show=true;
       this.logs=false;
+      // Keep the player mounted when a scan or tab switch redraws the demo.
+      const t=this.t;
+      this.shadowRoot.innerHTML=styles+`<section class="wrap" aria-labelledby="title">
+        <h2 id="title">${t.title} <span>${t.accent}</span></h2>
+        <p class="lead">${t.intro}</p>
+        <vf-warehouse-video lang="${this.lang}"></vf-warehouse-video>
+        <div class="walkthrough">
+          <h3 class="tryTitle">${t.tryTitle}</h3>
+          <p class="lead">${t.tryHint}</p>
+          <div class="demoBody"></div>
+        </div>
+      </section>`;
+      this.shadowRoot.querySelector('vf-warehouse-video').addEventListener('try-warehouse',()=>{
+        this.industry=0;
+        this.mode=0;
+        this.logs=false;
+        this.render();
+        this.shadowRoot.querySelector('[data-tab="0"]').focus({preventScroll:true});
+        this.shadowRoot.querySelector('.walkthrough').scrollIntoView({block:'start'});
+      });
       this.shadowRoot.addEventListener('click',e=>{
         const button=e.target.closest('button');
         if (!button) return;
@@ -1052,14 +1076,11 @@
       const completed=!i?null:`<span class="done">${icon('check')} ${t.done}</span>
         <button class="textbtn" data-action="switch">${s.modes[1-m]} ${icon('arrow')}</button>`;
       const root=this.shadowRoot;
-      if(!root.firstChild) root.innerHTML=styles+`<section class="wrap" aria-labelledby="title"></section>`;
-      const wrap=root.querySelector('.wrap');
+      const wrap=root.querySelector('.demoBody');
       const last=focus&&root.querySelector(focus);
       const oldY=last?.getBoundingClientRect().y;
       wrap.querySelectorAll('image[data-src]').forEach(image => lazyFrames?.unobserve(image));
       wrap.innerHTML=`
-        <h2 id="title">${t.title} <span>${t.accent}</span></h2>
-        <p class="lead">${t.intro}</p>
         <div class="toolbar">
           <div class="nav" role="group" aria-label="${t.tabs}">${t.sectors.map((r,n)=>`<button aria-pressed="${n===i}" data-tab="${n}">${icon(n)}${r.name}</button>`).join('')}</div>
           <button class="toggle" data-action="marks" role="switch" aria-checked="${this.show}">${t.labels}<span class="slider"></span></button>
